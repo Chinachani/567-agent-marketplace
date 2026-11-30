@@ -8,10 +8,13 @@ from pathlib import PurePosixPath
 
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}\Z")
 VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
+STABLE_VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\Z")
+PLUGIN_API_VERSION = re.compile(r"\^\d+\.\d+\.\d+\Z")
+SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 
 
 def validate_ability(item):
-    if not isinstance(item, dict) or item.get("type") not in {"skill", "mcp"}:
+    if not isinstance(item, dict) or item.get("type") not in {"skill", "mcp", "plugin"}:
         raise ValueError("unsupported ability type")
     for field, pattern in (("slug", SLUG), ("version", VERSION)):
         if not isinstance(item.get(field), str) or not pattern.fullmatch(item[field]):
@@ -60,6 +63,44 @@ def validate_ability(item):
         # Generated records do not emit rich presentation blocks/showcases.
         if locale.get("blocks") or locale.get("showcases"):
             raise ValueError("unsupported generated presentation blocks")
+    if item["type"] == "plugin":
+        releases = item.get("releases")
+        if not isinstance(releases, list) or not releases:
+            raise ValueError("invalid plugin releases")
+        versions = set()
+        for release in releases:
+            if not isinstance(release, dict):
+                raise ValueError("invalid plugin release")
+            release_version = release.get("version")
+            min_app_version = release.get("minAppVersion")
+            api_version = release.get("pluginApiVersion")
+            if (
+                not isinstance(release_version, str)
+                or not STABLE_VERSION.fullmatch(release_version)
+                or release_version in versions
+            ):
+                raise ValueError("invalid plugin release version")
+            if not isinstance(min_app_version, str) or not STABLE_VERSION.fullmatch(min_app_version):
+                raise ValueError("invalid plugin minimum app version")
+            if not isinstance(api_version, str) or not PLUGIN_API_VERSION.fullmatch(api_version):
+                raise ValueError("invalid plugin API version")
+            versions.add(release_version)
+            for field in ("permissions", "commands"):
+                values = release.get(field, [])
+                if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                    raise ValueError(f"invalid plugin {field}")
+            artifact = release.get("artifact")
+            if not isinstance(artifact, dict):
+                raise ValueError("invalid plugin artifact")
+            url = artifact.get("url")
+            digest = artifact.get("sha256")
+            if (
+                not isinstance(url, str)
+                or not url.startswith("https://")
+                or not isinstance(digest, str)
+                or not SHA256.fullmatch(digest)
+            ):
+                raise ValueError("invalid plugin artifact")
     return item
 
 

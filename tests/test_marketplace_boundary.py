@@ -15,6 +15,36 @@ def record(slug="example"):
     return sync.write_mcp_record({"slug": slug, "name": "Blender", "description": "3D modeling"}, {}, {}, {})
 
 
+def plugin_record(slug="agent-example"):
+    return {
+        "type": "plugin",
+        "slug": slug,
+        "name": "External Agent",
+        "description": "Publisher-managed external agent provider.",
+        "version": "0.1.0",
+        "configVersion": 1,
+        "license": "",
+        "author": "567 Agent",
+        "icon": "",
+        "category": "external-agents",
+        "categoryI18n": {"zh": "外部 Agent", "en": "External agents"},
+        "tags": ["cross-agent"],
+        "detail": {"i18n": {"zh": {"name": "External Agent", "description": ""}}},
+        "source": {"path": f"plugins/{slug}"},
+        "releases": [{
+            "version": "0.1.0",
+            "minAppVersion": "1.6.5",
+            "pluginApiVersion": "^2.10.0",
+            "permissions": ["agent.session.read"],
+            "commands": [],
+            "artifact": {
+                "url": f"https://raw.githubusercontent.com/example/marketplace/main/plugins/{slug}/release/{slug}-0.1.0.567plugin",
+                "sha256": "a" * 64,
+            },
+        }],
+    }
+
+
 class MarketplaceBoundaryTests(unittest.TestCase):
     def test_invalid_version_is_rejected_before_writing_a_package(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(sync, "MCPS_DEST_DIR", Path(temp)):
@@ -29,6 +59,17 @@ class MarketplaceBoundaryTests(unittest.TestCase):
         for field, value in (("name", ""), ("tags", [None]), ("configVersion", False), ("config", {"mcp": {"command": "evil"}})):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 validate_ability({**valid, field: value})
+
+    def test_publisher_contract_accepts_versioned_plugin_releases(self):
+        validate_ability(plugin_record())
+        for release in (
+            {"version": "0.1", "minAppVersion": "1.6.5", "pluginApiVersion": "^2.10.0"},
+            {"version": "0.1.0", "minAppVersion": "1.6.5", "pluginApiVersion": "2.10.0"},
+        ):
+            invalid = plugin_record()
+            invalid["releases"] = [{**plugin_record()["releases"][0], **release}]
+            with self.assertRaises(ValueError):
+                validate_ability(invalid)
 
     def test_legacy_discovery_without_classification_still_has_valid_summary_fields(self):
         row = record()

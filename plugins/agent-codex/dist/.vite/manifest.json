@@ -1,0 +1,59 @@
+{
+  "_preload-helper-BXl3LOEh.js": {
+    "file": "assets/preload-helper-BXl3LOEh.js",
+    "name": "preload-helper"
+  },
+  "src/index.ts": {
+    "file": "assets/index-CZJ115K-.js",
+    "name": "index",
+    "src": "src/index.ts",
+    "isEntry": true,
+    "isDynamicEntry": true
+  },
+  "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__agent_codex__remoteEntry_js": {
+    "file": "remoteEntry.js",
+    "name": "remoteEntry",
+    "src": "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__agent_codex__remoteEntry_js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_preload-helper-BXl3LOEh.js"
+    ],
+    "dynamicImports": [
+      "virtual:mf-localSharedImportMap:__mfe_internal__agent_codex",
+      "virtual:mf-exposes:__mfe_internal__agent_codex__remoteEntry_js"
+    ]
+  },
+  "virtual:mf-exposes:__mfe_internal__agent_codex__remoteEntry_js": {
+    "file": "assets/virtualExposes-D1E842v3.js",
+    "name": "virtualExposes",
+    "src": "virtual:mf-exposes:__mfe_internal__agent_codex__remoteEntry_js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_preload-helper-BXl3LOEh.js"
+    ],
+    "dynamicImports": [
+      "src/index.ts"
+    ]
+  },
+  "virtual:mf-localSharedImportMap:__mfe_internal__agent_codex": {
+    "file": "assets/_virtual_mf-localSharedImportMap___mfe_internal__agent_codex-PJenYUbz.js",
+    "name": "_virtual_mf-localSharedImportMap___mfe_internal__agent_codex",
+    "src": "virtual:mf-localSharedImportMap:__mfe_internal__agent_codex",
+    "isDynamicEntry": true,
+    "imports": [
+      "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__agent_codex__remoteEntry_js",
+      "_preload-helper-BXl3LOEh.js"
+    ]
+  },
+  "virtual:mf:__mfe_internal__agent_codex__H_A_I__hostAutoInit__H_A_I__.js": {
+    "file": "assets/hostInit-nCQOJY4a.js",
+    "name": "hostInit",
+    "src": "virtual:mf:__mfe_internal__agent_codex__H_A_I__hostAutoInit__H_A_I__.js",
+    "imports": [
+      "_preload-helper-BXl3LOEh.js"
+    ],
+    "dynamicImports": [
+      "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__agent_codex__remoteEntry_js"
+    ]
+  }
+}

@@ -1552,6 +1552,19 @@ def generate_catalog(
         if isinstance(ability, dict) and isinstance(ability.get("slug"), str)
     }
 
+    # External-agent plugins are publisher-managed packages. Keep their
+    # reviewed release records across the scheduled skill/MCP regeneration.
+    for ability in previous_abilities.values():
+        if ability.get("type") != "plugin":
+            continue
+        try:
+            validate_ability(ability)
+        except ValueError:
+            safe_log(f"Skipped invalid publisher plugin: {ability.get('slug', '')}")
+            continue
+        abilities.append(copy.deepcopy(ability))
+        safe_log(f"Preserved publisher plugin: {ability['slug']}")
+
     # 1. Sync supported first-party MCPs from the maintained upstream repository.
     curated_metadata = json.loads((REPO_ROOT / "mcp-curation.json").read_text(encoding="utf-8"))
     safe_log("=== Processing Curated and Official Upstream MCPs ===")
