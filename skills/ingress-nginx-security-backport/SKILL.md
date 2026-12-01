@@ -1,6 +1,6 @@
 ---
 name: "ingress-nginx-security-backport"
-description: "Backport specific CVE fixes to a selected older Kubernetes ingress-nginx controller release, preparing a maintained fork and PR with a reproducible image build, CI integration tests, and an evidence-based confidence summary. Also use to verify an existing backport."
+description: "将特定的 CVE 修复程序向后移植到所选的旧版 Kubernetes ingress-nginx 控制器版本，准备一个可维护的分支和拉取请求，其中包含可复现的镜像构建、CI 集成测试以及基于证据的信心摘要。也可用于验证现有的向后移植版本。"
 version: "1.0.0"
 license: "MIT"
 ---

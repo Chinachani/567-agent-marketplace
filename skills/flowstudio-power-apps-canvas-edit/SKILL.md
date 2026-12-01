@@ -1,6 +1,6 @@
 ---
 name: "flowstudio-power-apps-canvas-edit"
-description: "Build and change Power Apps canvas apps through FlowStudio MCP: create apps, add and restyle screens and controls, write Power Fx, build galleries, and connect Dataverse, SharePoint, connectors and flows, all as named edits the server checks. Load this skill when asked to: create an app, add or change a screen or control, write or fix a Power Fx formula, add a gallery or table, connect a data source or flow, fix a layout, or improve an app's quality score. Requires a FlowStudio MCP subscription; see https://mcp.flowstudio.app"
+description: "通过 FlowStudio MCP 构建和更改 Power Apps 画布应用：创建应用、添加和重新设计屏幕及控件、编写 Power Fx 代码、构建画廊，以及连接 Dataverse、SharePoint、连接器和流。所有这些操作都会作为命名编辑由服务器进行检查。在需要执行以下任务时加载此技能：创建应用、添加或更改屏幕或控件、编写或修复 Power Fx 公式、添加画廊或表格、连接数据源或流、修复布局，或提高应用的质量分数。需要 FlowStudio MCP 订阅；请访问 https://mcp.flowstudio.app"
 version: "1.0.0"
 license: "MIT"
 ---
