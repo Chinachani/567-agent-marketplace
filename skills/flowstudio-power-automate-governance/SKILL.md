@@ -1,6 +1,6 @@
 ---
 name: "flowstudio-power-automate-governance"
-description: "Govern Power Automate flows and Power Apps at scale using the FlowStudio MCP cached store. Classify flows by business impact, detect orphaned resources, audit connector usage, enforce compliance standards, manage notification rules, and compute governance scores — all without Dataverse or the CoE Starter Kit. Load this skill when asked to: tag or classify flows, set business impact, assign ownership, detect orphans, audit connectors, check compliance, compute archive scores, manage notification rules, run a governance review, generate a compliance report, offboard a maker, or any task that involves writing governance metadata to flows. Requires an MCP Pro+ subscription — see https://mcp.flowstudio.app"
+description: "使用 FlowStudio MCP 缓存存储，大规模管理 Power Automate 流和 Power Apps。按业务影响对流进行分类，检测孤立资源，审计连接器使用情况，强制执行合规标准，管理通知规则，并计算治理分数——所有操作均无需 Dataverse 或 CoE Starter Kit。当被要求执行以下任务时，请加载此技能：为流添加标签或进行分类、设置业务影响、分配所有者、检测孤立资源、审计连接器、检查合规性、计算归档分数、管理通知规则、执行治理审查、生成合规报告、移除创建者，或任何涉及向流写入治理元数据的工作。需要 MCP Pro+ 订阅——请访问 https://mcp.flowstudio.app"
 version: "1.0.0"
 license: "MIT"
 ---

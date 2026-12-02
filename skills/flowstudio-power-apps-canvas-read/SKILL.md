@@ -1,6 +1,6 @@
 ---
 name: "flowstudio-power-apps-canvas-read"
-description: "Inspect, audit and diagnose Power Apps canvas apps through FlowStudio MCP: control trees, formulas, data sources and their columns, formula checks, a quality score, version diffs, and what the published app actually contains. Load this skill when asked to: find the formula or control behind a behavior, check formulas for errors, list data sources and columns, score an app's quality, compare versions, find when something broke, or confirm what users are running. Requires a FlowStudio MCP subscription; see https://mcp.flowstudio.app"
+description: "通过 FlowStudio MCP 检查、审计和诊断 Power Apps 画布应用：控件树、公式、数据源及其列、公式检查、质量分数、版本差异，以及已发布应用的实际内容。在需要执行以下任务时加载此技能：查找导致某种行为的公式或控件、检查公式中的错误、列出数据源和列、评估应用质量、比较版本、找出问题出现的时间，或确认用户正在运行的版本。需要 FlowStudio MCP 订阅；请访问 https://mcp.flowstudio.app"
 version: "1.0.0"
 license: "MIT"
 ---

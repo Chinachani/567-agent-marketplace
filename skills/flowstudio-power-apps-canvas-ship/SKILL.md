@@ -1,6 +1,6 @@
 ---
 name: "flowstudio-power-apps-canvas-ship"
-description: "Push and publish Power Apps canvas app changes through FlowStudio MCP, and get out of trouble: refused pushes, apps that call flows, damaged drafts and Power Apps Studio saving over your work. Load this skill when asked to: push or publish canvas app changes, recover from a push refused because the app moved, fix a push that fails on a deleted flow, spot a damaged draft or restore a good version, or work alongside an open Power Apps Studio session. Requires a FlowStudio MCP subscription; see https://mcp.flowstudio.app"
+description: "通过 FlowStudio MCP 推送和发布 Power Apps 画布应用的更改，并解决常见问题：推送被拒、调用流的应用、损坏的草稿，以及 Power Apps Studio 覆盖您工作内容的保存操作。在需要执行以下任务时加载此技能：推送或发布画布应用的更改、从因应用位置变动而被拒绝的推送中恢复、修复因流被删除而失败的推送、发现损坏的草稿或恢复良好版本，或在 Power Apps Studio 会话保持打开的情况下协同工作。需要 FlowStudio MCP 订阅；请访问 https://mcp.flowstudio.app"
 version: "1.0.0"
 license: "MIT"
 ---

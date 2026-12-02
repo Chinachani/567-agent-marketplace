@@ -1,6 +1,6 @@
 ---
 name: "flowstudio-power-automate-monitoring"
-description: "Pro+ subscription required. Tenant-wide Power Automate monitoring using the FlowStudio MCP cached store: failure rates, run-health trends, maker/app inventory, inactive owners, and compliance/health reports. Use only for aggregated tenant views. For one environment, one flow, run control, or root-cause debugging, use flowstudio-power-automate-mcp, flowstudio-power-automate-debug, or the server monitor-flow bundle. Requires MCP Pro+."
+description: "需要 Pro+ 订阅。使用 FlowStudio MCP 缓存存储进行租户级 Power Automate 监控：失败率、运行健康状况趋势、创建者/应用清单、不活跃所有者以及合规/健康报告。此功能仅用于查看租户的汇总信息。如需监控单个环境、单个流、控制运行或进行根本原因调试，请使用 flowstudio-power-automate-mcp、flowstudio-power-automate-debug 或 server monitor-flow 软件包。需要 MCP Pro+。"
 version: "1.0.0"
 license: "MIT"
 ---

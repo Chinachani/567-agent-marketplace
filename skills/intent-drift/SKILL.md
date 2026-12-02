@@ -1,6 +1,6 @@
 ---
 name: "intent-drift"
-description: "Use when the user asks whether current work still matches the original request, or when an agent has made several edits and is about to continue. Compares the working-tree diff against the stated request and lists out-of-scope changes before more edits are made."
+description: "当用户询问当前工作是否仍符合原始请求，或当智能体已进行多次编辑并准备继续时，请使用此功能。它会将工作区的差异与原始请求进行比较，并在进行更多编辑前，列出超出范围的更改。"
 version: "1.0.0"
 license: "MIT"
 ---

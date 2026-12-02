@@ -1,6 +1,6 @@
 ---
 name: "flowstudio-power-apps-canvas-mcp"
-description: "Ground rules for Power Apps canvas apps through FlowStudio MCP: the canvas tools, edit sessions, draft versus live, and long calls and timeouts. Load this skill first for any canvas app work, before `flowstudio-power-apps-canvas-read`, `flowstudio-power-apps-canvas-edit` or `flowstudio-power-apps-canvas-ship`, and when a canvas call behaves strangely: a timeout that may still have created something, a push stuck importing, a session that moved, or draft-versus-live confusion. Requires a FlowStudio MCP subscription; see https://mcp.flowstudio.app"
+description: "通过 FlowStudio MCP 操作 Power Apps 画布应用的基本规则：画布工具、编辑会话、草稿与上线版本的区别，以及长时间调用和超时。在进行任何画布应用相关的工作前，请先加载此技能，然后再使用 `flowstudio-power-apps-canvas-read`、`flowstudio-power-apps-canvas-edit` 或 `flowstudio-power-apps-canvas-ship`。此外，当画布调用出现异常行为时也应加载此技能，例如：可能已创建内容的超时、卡住的推送导入、会话位置变动，或草稿与上线版本混淆等情况。需要 FlowStudio MCP 订阅；请访问 https://mcp.flowstudio.app"
 version: "1.0.0"
 license: "MIT"
 ---

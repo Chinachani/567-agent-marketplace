@@ -1,6 +1,6 @@
 ---
 name: "typescript-mcp-server-generator"
-description: "Use this skill when the user wants to create a new Model Context Protocol (MCP) server in TypeScript or Node.js. Also use it to expose TypeScript code, an API, or a database to AI clients as MCP tools. The skill makes an npm project with the MCP TypeScript SDK 2.x, Vitest tests, and client configuration. Do not use it for an MCP client or for a server in another language."
+description: "当用户希望使用 TypeScript 或 Node.js 创建一个新的 Model Context Protocol (MCP) 服务器时，请使用此技能。也可用于将 TypeScript 代码、API 或数据库作为 MCP 工具提供给 AI 客户端。此技能会创建一个包含 MCP TypeScript SDK 2.x、Vitest 测试和客户端配置的 npm 项目。请勿将其用于 MCP 客户端或其他语言的服务器。"
 version: "1.0.0"
 license: "MIT"
 compatibility: 'Node.js 22.12 or later on an LTS line (22, 24, or 26), npm, and network access to download packages. The minimum Node.js versions for the MCP Inspector are 22.23.4, 24.22.1, and 26.12.1, one for each LTS line.'
