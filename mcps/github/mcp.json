@@ -3,12 +3,17 @@
   "slug": "github",
   "version": "1.0.0",
   "server": {
-    "type": "stdio",
-    "command": "npx",
-    "args": [
-      "-y",
-      "@modelcontextprotocol/server-github"
-    ]
+    "type": "http",
+    "url": "https://api.githubcopilot.com/mcp/"
   },
-  "parameters": []
+  "parameters": [
+    {
+      "key": "Authorization",
+      "label": "GitHub Personal Access Token",
+      "required": true,
+      "secret": true,
+      "valueTemplate": "Bearer {value}",
+      "helpUrl": "https://github.com/settings/personal-access-tokens/new"
+    }
+  ]
 }

@@ -22,6 +22,7 @@ from marketplace_sync import (
     unique_slug,
 )
 import sync_marketplace
+from marketplace_contract import validate_mcp_install_auth
 
 
 class MarketplaceSyncTests(unittest.TestCase):
@@ -420,6 +421,63 @@ class MarketplaceSyncTests(unittest.TestCase):
         mcps = {item["slug"]: item for item in sync_marketplace.CURATED_MCPS}
         self.assertEqual(mcps["fetch"]["server"], {"type": "stdio", "command": "uvx", "args": ["mcp-server-fetch"]})
         self.assertIn("--db-path", mcps["sqlite"]["server"]["args"])
+
+    def test_brave_package_declares_the_required_key_in_the_published_install_config(self):
+        repo = sync_marketplace.REPO_ROOT
+        brave = next(item for item in sync_marketplace.CURATED_MCPS if item["slug"] == "brave-search")
+        old = {"configVersion": 2, "source": {"contentSha256": "old-digest"}}
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp)
+            with patch.object(sync_marketplace, "MCPS_DEST_DIR", destination):
+                record = sync_marketplace.write_mcp_record(brave, {"brave-search": old}, {})
+            package = destination / "brave-search" / "mcp.json"
+            config = json.loads(package.read_text(encoding="utf-8"))
+            self.assertEqual(config["server"]["args"], [
+                "-y", f"@brave/brave-search-mcp-server@{record['version']}", "--transport", "stdio",
+            ])
+            self.assertEqual(config["parameters"], [{
+                "key": "BRAVE_API_KEY", "label": "Brave Search API Key", "required": True,
+                "secret": True, "helpUrl": "https://brave.com/search/api/",
+            }])
+            self.assertEqual(record["configVersion"], old["configVersion"] + 1)
+            self.assertEqual(record["source"]["contentSha256"], package_digest(package.parent))
+            self.assertEqual(package.read_bytes(), (repo / record["source"]["path"] / "mcp.json").read_bytes())
+            for path in ("marketplace.json", ".567agent/marketplace.json", ".vetta/marketplace.json"):
+                manifest = json.loads((repo / path).read_text(encoding="utf-8"))
+                published = next(item for item in manifest["abilities"] if item["slug"] == "brave-search")
+                self.assertEqual(published, record)
+
+    def test_curated_authenticated_packages_have_a_supported_setup_and_fail_without_it(self):
+        repo = sync_marketplace.REPO_ROOT
+        curation = json.loads((repo / "mcp-curation.json").read_text(encoding="utf-8"))
+        for mcp in sync_marketplace.CURATED_MCPS:
+            slug = mcp["slug"]
+            metadata = curation[slug]
+            if metadata["authentication"] not in {"api-key", "credentials", "oauth"}:
+                continue
+            with self.subTest(slug=slug), tempfile.TemporaryDirectory() as temp:
+                destination = Path(temp)
+                with patch.object(sync_marketplace, "MCPS_DEST_DIR", destination):
+                    record = sync_marketplace.write_mcp_record(mcp, {}, {})
+                    package = destination / slug / "mcp.json"
+                    self.assertEqual(package.read_bytes(), (repo / record["source"]["path"] / "mcp.json").read_bytes())
+                    written = package.read_bytes()
+                    broken = {**mcp, "parameters": [], "browserAuth": False}
+                    with self.assertRaisesRegex(ValueError, "requires"):
+                        sync_marketplace.write_mcp_record(broken, {}, {})
+                    self.assertEqual(package.read_bytes(), written)
+
+    def test_mcp_install_auth_rejects_optional_keys_and_unencrypted_remote_credentials(self):
+        parameter = {"key": "Authorization", "label": "Token", "secret": True}
+        server = {"type": "http", "url": "https://mcp.example.com"}
+        with self.assertRaisesRegex(ValueError, "required secret"):
+            validate_mcp_install_auth({"server": server, "parameters": [parameter]}, "api-key")
+        with self.assertRaisesRegex(ValueError, "require HTTPS"):
+            validate_mcp_install_auth({
+                "server": {**server, "url": "http://mcp.example.com"},
+                "parameters": [{**parameter, "required": True}],
+            }, "credentials")
+        validate_mcp_install_auth({"server": server, "browserAuth": True}, "oauth")
 
     def test_official_mcp_upstreams_are_explicit_and_supported(self):
         upstreams = {item["slug"]: item for item in sync_marketplace.MCP_UPSTREAM_SERVERS}

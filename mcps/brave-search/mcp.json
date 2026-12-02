@@ -1,14 +1,24 @@
 {
   "schemaVersion": 1,
   "slug": "brave-search",
-  "version": "1.0.0",
+  "version": "2.2.0",
   "server": {
     "type": "stdio",
     "command": "npx",
     "args": [
       "-y",
-      "@modelcontextprotocol/server-brave-search"
+      "@brave/brave-search-mcp-server@2.2.0",
+      "--transport",
+      "stdio"
     ]
   },
-  "parameters": []
+  "parameters": [
+    {
+      "key": "BRAVE_API_KEY",
+      "label": "Brave Search API Key",
+      "required": true,
+      "secret": true,
+      "helpUrl": "https://brave.com/search/api/"
+    }
+  ]
 }

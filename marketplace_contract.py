@@ -5,12 +5,53 @@ reported by name only: upstream input can contain credentials or terminal codes.
 """
 import re
 from pathlib import PurePosixPath
+from urllib.parse import urlsplit
 
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}\Z")
 VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
 STABLE_VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\Z")
 PLUGIN_API_VERSION = re.compile(r"\^\d+\.\d+\.\d+\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
+
+
+def validate_mcp_install_auth(package, authentication):
+    server = package["server"]
+    transport = server.get("type", "stdio")
+    parameters = package.get("parameters", [])
+    if not isinstance(parameters, list):
+        raise ValueError("invalid MCP parameters")
+    keys = set()
+    required_secret = False
+    for parameter in parameters:
+        if not isinstance(parameter, dict):
+            raise ValueError("invalid MCP parameter")
+        key = parameter.get("key")
+        label = parameter.get("label")
+        key_pattern = r"[A-Za-z_][A-Za-z0-9_]*" if transport == "stdio" else r"[A-Za-z0-9!#$%&'*+.^_`|~-]+"
+        if not isinstance(key, str) or not re.fullmatch(key_pattern, key) or not isinstance(label, str) or not label.strip():
+            raise ValueError("invalid MCP parameter key or label")
+        canonical = key if transport == "stdio" else key.lower()
+        if canonical in keys:
+            raise ValueError("duplicate MCP parameter key")
+        keys.add(canonical)
+        for flag in ("required", "secret"):
+            if not isinstance(parameter.get(flag, False), bool):
+                raise ValueError("invalid MCP parameter flag")
+        template = parameter.get("valueTemplate", "{value}")
+        if not isinstance(template, str) or "{value}" not in template:
+            raise ValueError("invalid MCP parameter value template")
+        required_secret |= parameter.get("required", False) and parameter.get("secret", False)
+    browser_auth = transport == "http" and package.get("browserAuth") is True
+    if authentication == "api-key" and not required_secret:
+        raise ValueError("MCP API-key authentication requires a required secret parameter")
+    if authentication == "credentials" and not (required_secret or browser_auth):
+        raise ValueError("MCP credential authentication requires a required secret parameter or browser authorization")
+    if authentication == "oauth" and not browser_auth:
+        raise ValueError("MCP OAuth authentication requires browser authorization")
+    if transport in {"http", "sse"} and required_secret:
+        url = urlsplit(server.get("url", ""))
+        if url.scheme != "https" or not url.hostname or url.username is not None or url.password is not None:
+            raise ValueError("remote MCP credentials require HTTPS without embedded credentials")
 
 
 def validate_ability(item):

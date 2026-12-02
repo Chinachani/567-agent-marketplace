@@ -23,7 +23,7 @@ from collections import OrderedDict
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from marketplace_contract import validate_ability, validate_manifest
+from marketplace_contract import validate_ability, validate_manifest, validate_mcp_install_auth
 from discovery_catalog import (
     DiscoveryCapacityExceeded, build_paged_discovery, preserve_legacy_snapshot, validate_discovery_manifest,
 )
@@ -1138,10 +1138,17 @@ def write_mcp_record(mcp: dict, previous_abilities: dict[str, dict], translated_
         mcp_dir = MCPS_DEST_DIR / slug
         if mcp_dir.is_symlink() or (mcp_dir / "mcp.json").is_symlink():
             raise ValueError(f"Refusing to write through local symlink: {mcp_dir}")
-        pending_mcp = json.dumps({
+        package = {
             "schemaVersion": 1, "slug": slug, "version": version,
-            "server": upstream["server"] if upstream else mcp["server"], "parameters": [],
-        }, indent=2, ensure_ascii=False)
+            "server": upstream["server"] if upstream else mcp["server"],
+            "parameters": mcp.get("parameters", []),
+            **({"browserAuth": True} if mcp.get("browserAuth") is True else {}),
+        }
+        try:
+            validate_mcp_install_auth(package, metadata.get("authentication", "unknown"))
+        except ValueError as error:
+            raise ValueError(f"Invalid install configuration for MCP {slug}: {error}") from error
+        pending_mcp = json.dumps(package, indent=2, ensure_ascii=False)
         digest = package_digest(mcp_dir, {"mcp.json": pending_mcp.encode("utf-8")})
         source_path = f"mcps/{slug}"
     else:
@@ -1448,40 +1455,72 @@ CURATED_MCPS = [
         "slug": "brave-search",
         "name": "Brave 实时网络搜索",
         "description": "让 Agent 具备实时联网搜索最新科技、新闻与知识的能力。",
+        "version": "2.2.0",
         "category": "Web",
         "category_zh": "网络浏览",
         "tags": ["搜索", "联网", "Brave", "MCP"],
         "server": {
             "type": "stdio",
             "command": "npx",
-            "args": ["-y", "@modelcontextprotocol/server-brave-search"]
-        }
+            "args": ["-y", "@brave/brave-search-mcp-server@2.2.0", "--transport", "stdio"],
+        },
+        "parameters": [{
+            "key": "BRAVE_API_KEY",
+            "label": "Brave Search API Key",
+            "required": True,
+            "secret": True,
+            "helpUrl": "https://brave.com/search/api/",
+        }],
     },
     {
         "slug": "github",
         "name": "GitHub 协同工具",
         "description": "让 Agent 查看仓库文件、搜索代码、审查 PR 与追踪 Issues。",
+        "author": "GitHub",
         "category": "Development",
         "category_zh": "编程研发",
         "tags": ["GitHub", "Git", "开源", "MCP"],
         "server": {
-            "type": "stdio",
-            "command": "npx",
-            "args": ["-y", "@modelcontextprotocol/server-github"]
-        }
+            "type": "http",
+            "url": "https://api.githubcopilot.com/mcp/",
+        },
+        "parameters": [{
+            "key": "Authorization",
+            "label": "GitHub Personal Access Token",
+            "required": True,
+            "secret": True,
+            "valueTemplate": "Bearer {value}",
+            "helpUrl": "https://github.com/settings/personal-access-tokens/new",
+        }],
     },
     {
         "slug": "postgres",
         "name": "PostgreSQL 数据库",
-        "description": "让 Agent 只读或受控查询 PostgreSQL 数据库架构与表数据。",
+        "description": "让 Agent 以只读模式查询 PostgreSQL 数据库架构与表数据。",
+        "version": "0.3.0",
+        "author": "Crystal DBA",
         "category": "Database",
         "category_zh": "数据分析",
         "tags": ["Postgres", "SQL", "数据库", "MCP"],
         "server": {
             "type": "stdio",
-            "command": "npx",
-            "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
-        }
+            "command": "uvx",
+            # The PyPI 0.3.0 release pins a removed pglast version. This upstream commit fixes the dependency.
+            "args": [
+                "--from",
+                "https://github.com/crystaldba/postgres-mcp/archive/03c9b31684c178dff0a4139811626411083cebf6.tar.gz",
+                "postgres-mcp",
+                "--access-mode=restricted",
+                "--transport=stdio",
+            ],
+        },
+        "parameters": [{
+            "key": "DATABASE_URI",
+            "label": "PostgreSQL connection URL",
+            "required": True,
+            "secret": True,
+            "placeholder": "postgresql://user:password@host:5432/database",
+        }],
     },
     {
         "slug": "sqlite",

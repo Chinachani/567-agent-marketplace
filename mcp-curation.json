@@ -32,7 +32,7 @@
   "github": {
     "category": "developer-tools",
     "tags": ["git", "issue-tracking"],
-    "runtimeMode": "stdio",
+    "runtimeMode": "streamable-http",
     "platforms": ["any"],
     "permissionScopes": ["network", "external-service"],
     "authentication": "credentials",

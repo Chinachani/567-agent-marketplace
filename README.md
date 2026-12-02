@@ -84,6 +84,8 @@ MCP 目录全量发现以下上游的条目：官方 [MCP Registry](https://regi
 
 发现不等于可安装。只有在 `mcp-curation.json` 中经维护者确认分类、功能标签、运行方式、平台、权限范围、认证要求和安装配置的条目，才会有 `mcp.json` 并标记为可安装。其它候选仍以 `type: "mcp"` 出现在目录中，采用名称优先、描述其次的受控规则自动分类并添加最多三个标签，明确标注 `classificationSource: "automatic"`、`installable: false`，客户端展示上游信息而不提供安装动作。官方 Registry 的登记也不代表项目质量、安全性或供应方背书。
 
+声明 API 密钥或其他凭证的可安装 MCP 必须同步声明必填、遮罩的 `parameters`。使用浏览器 OAuth 的包声明 `browserAuth`。同步器校验这些声明，并要求带凭证的远程服务使用 HTTPS。Brave 使用 Brave Search API 密钥，GitHub 使用个人访问令牌，PostgreSQL 使用连接 URL 并以只读模式启动。
+
 主分类是受控枚举：`ai-agents`、`automation`、`cad-3d`、`communication`、`creative-media`、`data-databases`、`developer-tools`、`knowledge-memory`、`productivity`、`system-tools`、`web-search` 和 `uncategorized`。功能标签从 `MCP_FUNCTION_TAGS` 受控集合中选择，每项最多三个。`catalog-dist/classification-suggestions.json` 根据名称和描述生成建议，供维护者审核纠正；维护者在 `mcp-curation.json` 中确认的分类和标签优先于自动规则。自动分类只用于检索，不表示通过安全审核；匹配不到时保留 `uncategorized`。
 
 当前功能标签集合：`3d-modeling`、`ai`、`automation`、`browser`、`cad`、`cloud`、`communication`、`data-analysis`、`database`、`documents`、`email`、`filesystem`、`finance`、`image-generation`、`issue-tracking`、`memory`、`maps`、`search`、`security`、`developer-tools`、`video-generation`、`blender`、`freecad`、`solidworks`、`git`。客户端可组合分类和标签筛选，运行方式、权限与认证要求应分别展示。

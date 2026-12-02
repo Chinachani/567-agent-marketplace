@@ -1,15 +1,25 @@
 {
   "schemaVersion": 1,
   "slug": "postgres",
-  "version": "1.0.0",
+  "version": "0.3.0",
   "server": {
     "type": "stdio",
-    "command": "npx",
+    "command": "uvx",
     "args": [
-      "-y",
-      "@modelcontextprotocol/server-postgres",
-      "postgresql://localhost/mydb"
+      "--from",
+      "https://github.com/crystaldba/postgres-mcp/archive/03c9b31684c178dff0a4139811626411083cebf6.tar.gz",
+      "postgres-mcp",
+      "--access-mode=restricted",
+      "--transport=stdio"
     ]
   },
-  "parameters": []
+  "parameters": [
+    {
+      "key": "DATABASE_URI",
+      "label": "PostgreSQL connection URL",
+      "required": true,
+      "secret": true,
+      "placeholder": "postgresql://user:password@host:5432/database"
+    }
+  ]
 }

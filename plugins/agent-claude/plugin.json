@@ -1,7 +1,7 @@
 {
 	"id": "agent-claude",
-	"name": "Claude Code 跨 Agent",
-	"version": "0.1.0",
+	"name": "%plugin.name%",
+	"version": "0.1.1",
 	"pluginApiVersion": "^2.10.0",
 	"entry": "dist/mf-manifest.json",
 	"moduleFederation": {
@@ -13,7 +13,7 @@
 			{
 				"id": "claude",
 				"adapter": "claude-stream-json-v1",
-				"label": "Claude Code 跨 Agent",
+				"label": "Claude Code",
 				"capabilities": [
 					"catalog",
 					"groups",
@@ -28,7 +28,7 @@
 		"agent.session.read",
 		"agent.session.write"
 	],
-	"description": "在本机或 SSH 主机上发现并继续Claude Code会话。协议、会话权限和主机校验由 567 Agent 管理。",
+	"description": "%plugin.description%",
 	"author": "567 Agent",
 	"defaultLocale": "zh"
 }

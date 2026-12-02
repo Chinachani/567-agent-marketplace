@@ -1,7 +1,7 @@
 {
 	"id": "agent-pi",
-	"name": "Pi 跨 Agent",
-	"version": "0.1.0",
+	"name": "%plugin.name%",
+	"version": "0.1.1",
 	"pluginApiVersion": "^2.10.0",
 	"entry": "dist/mf-manifest.json",
 	"moduleFederation": {
@@ -13,7 +13,7 @@
 			{
 				"id": "pi",
 				"adapter": "pi-rpc-v1",
-				"label": "Pi 跨 Agent",
+				"label": "Pi",
 				"capabilities": [
 					"catalog",
 					"groups",
@@ -28,7 +28,7 @@
 		"agent.session.read",
 		"agent.session.write"
 	],
-	"description": "在本机或 SSH 主机上发现并继续Pi会话。协议、会话权限和主机校验由 567 Agent 管理。",
+	"description": "%plugin.description%",
 	"author": "567 Agent",
 	"defaultLocale": "zh"
 }
