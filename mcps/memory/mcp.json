@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "slug": "memory",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "server": {
     "type": "stdio",
     "command": "npx",
     "args": [
       "-y",
-      "@modelcontextprotocol/server-memory@2.2.2"
+      "@modelcontextprotocol/server-memory@2.2.3"
     ]
   },
   "parameters": []
