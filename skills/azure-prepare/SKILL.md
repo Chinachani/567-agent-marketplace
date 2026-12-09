@@ -1,11 +1,11 @@
 ---
 name: "azure-prepare"
-description: "为基于 Azure Developer CLI (azd) 的项目准备部署资源：生成 azure.yaml 配置文件、基础设施代码（Bicep 或 Terraform）以及 Dockerfile。仅在用户明确指定使用 azd 部署，或项目中已存在 azure.yaml 时调用。切勿用于：非 azd 部署、仅部署 Python App Service 代码（请使用 python-appservice-deploy）或跨云迁移（请使用 azure-cloud-migrate）。适用场景包括：准备 azd 应用、生成 azure.yaml、搭建 azd 基础设施、利用 azd 现代化改造或部署 Azure 应用、配置 Function App（定时器触发、Service Bus 触发、事件驱动函数）、配置托管标识（Managed Identity）、生成 Bicep/Terraform 代码，以及创建并部署资源至 Azure。"
-version: "1.3.10"
+description: "为基于 azd 的 Azure 项目做好部署准备：为 Azure Developer CLI (azd) 工作流生成 azure.yaml 文件、基础设施（Bicep/Terraform）和 Dockerfile。仅在用户明确要求使用 azd 作为部署工具，或项目已存在 azure.yaml 文件时使用。不适用于：非 azd 部署、由 azure-appservice-deploy 支持的 Linux App Service 纯代码部署，或跨云迁移（请使用 azure-cloud-migrate）。适用场景：为 azd 准备应用、创建 azure.yaml、设置 azd 基础设施、使用 azd 使应用现代化并部署到 Azure、使用 azd 部署、函数应用、计时器触发器、服务总线触发器、事件驱动函数、受管身份、生成 Bicep、生成 Terraform、创建并部署到 Azure。"
+version: "1.3.11"
 license: "MIT"
 metadata:
   author: Microsoft
-  version: "1.3.10"
+  version: "1.3.11"
 ---
 # Azure Prepare
 
@@ -68,7 +68,7 @@ Activate this skill when user wants to:
 
 | Prompt keywords | Invoke FIRST |
 |----------------|-------------|
-| Python + App Service (e.g., "deploy Python to App Service", "Flask on Azure App Service", "publish Python web app to App Service") | **python-appservice-deploy** |
+| Supported Python, Node.js, .NET, Java, or PHP code-only deploy to App Service on Linux (not .NET Framework, standalone WASM, or WordPress) | **azure-appservice-deploy** |
 | Lambda, AWS Lambda, migrate AWS, migrate GCP, Lambda to Functions, migrate from AWS, migrate from GCP | **azure-cloud-migrate** |
 | Azure Functions, function app, serverless function, timer trigger, HTTP trigger, func new | Stay in **azure-prepare** — prefer Azure Functions templates in Step 4; for plan choice/cold starts see [hosting-plans.md](references/services/functions/hosting-plans.md) and [cold-start.md](references/services/functions/cold-start.md) |
 | APIM, API Management, API gateway, deploy APIM | Stay in **azure-prepare** — see [APIM Deployment Guide](references/apim.md) |

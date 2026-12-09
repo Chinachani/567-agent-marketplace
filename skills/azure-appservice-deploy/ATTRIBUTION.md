@@ -1,7 +1,7 @@
 # Upstream attribution
 
 - Repository: https://github.com/microsoft/skills
-- Path: `.github/plugins/azure-skills/skills/python-appservice-deploy/SKILL.md`
+- Path: `.github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md`
 - Author: Microsoft
 - Declared license: MIT
 
