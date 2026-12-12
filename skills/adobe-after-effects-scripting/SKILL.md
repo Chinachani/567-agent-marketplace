@@ -1,6 +1,6 @@
 ---
 name: "adobe-after-effects-scripting"
-description: "Automate Adobe After Effects and write, edit, debug or review its scripts and expressions. Covers ExtendScript (.jsx, .jsxbin) and its ECMAScript 3 limits, the object model (app, project, items, folders, compositions, layers, properties, keyframes, effects, text), undo groups, the render queue and the hand-off to Adobe Media Encoder, ScriptUI panels, the Scripts, ScriptUI Panels, Startup and Shutdown folders, running a script from outside with AfterFX.exe -r and -s or AppleScript DoScriptFile, rendering with aerender, and expressions on both expression engines. Use for any code that After Effects itself runs. For CEP or UXP panels, C++ SDK plugins, or an MCP server or other bridge that drives After Effects from another process, use adobe-after-effects-integrations instead; the ExtendScript such a component sends into After Effects is still this skill."
+description: "自动化 Adobe After Effects，并编写、编辑、调试或审查其脚本和表达式。涵盖 ExtendScript（.jsx、.jsxbin）及其 ECMAScript 3 的限制、对象模型（app、project、items、folders、compositions、layers、properties、keyframes、effects、text）、撤销组、渲染队列以及与 Adobe Media Encoder 的交接、ScriptUI 面板、Scripts、ScriptUI Panels、Startup 和 Shutdown 文件夹、通过 AfterFX.exe -r 和 -s 或 AppleScript DoScriptFile 从外部运行脚本、使用 aerender 进行渲染，以及两种表达式引擎上的表达式。对于 After Effects 本身运行的任何代码，均可使用此功能。对于 CEP 或 UXP 面板、C++ SDK 插件，或从其他进程控制 After Effects 的 MCP 服务器或其他桥接，请使用 adobe-after-effects-integrations；此类组件发送到 After Effects 的 ExtendScript 仍属于本技能的范围。"
 version: "1.0.0"
 license: "MIT"
 ---

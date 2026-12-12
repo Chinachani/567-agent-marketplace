@@ -1,6 +1,6 @@
 ---
 name: "power-platform-alm-review"
-description: "Review a source-controlled Microsoft Power Platform solution (Dataverse solution unpacked with pac CLI / SolutionPackager, Dataverse Git integration YAML, or an exported solution .zip) for ALM and deployment readiness. Finds problems with environment variables, connection references, missing and unmanaged dependencies, hard-coded environment URLs and IDs, solution layering, configuration separation, Dev/Test/Prod assumptions, deployment settings, CI/CD pipelines (Azure DevOps Power Platform Build Tools, GitHub powerplatform-actions, pac) and committed secrets. Produces a prioritized ALM REVIEW report with deployment blockers, environment-specific dependencies and remediation steps. Use when asked to review, audit or check a Power Apps, Power Automate, Copilot Studio or Dataverse solution, its pipeline or its deployment settings before promoting it to Test or Production."
+description: "对受源代码控制的 Microsoft Power Platform 解决方案（使用 pac CLI / SolutionPackager 解压的 Dataverse 解决方案、Dataverse Git 集成 YAML 或导出的解决方案 .zip 文件）进行 ALM 和部署就绪性审查。该工具可发现环境变量、连接引用、缺失和未管理的依赖项、硬编码的环境 URL 和 ID、解决方案分层、配置分离、Dev/Test/Prod 假设、部署设置、CI/CD 管道（Azure DevOps Power Platform Build Tools、GitHub powerplatform-actions、pac）以及已提交敏感信息等方面的问题。最终生成一份附有部署阻碍项、环境特定依赖项和修复步骤的优先级 ALM REVIEW 报告。当需要您在将 Power Apps、Power Automate、Copilot Studio 或 Dataverse 解决方案及其管道或部署设置提升到 Test 或 Production 环境之前对其进行审查、审计或检查时，请使用本工具。"
 version: "1.0.0"
 license: "MIT"
 argument-hint: '[path to a solution folder, exported .zip, or folder of .zip files]'

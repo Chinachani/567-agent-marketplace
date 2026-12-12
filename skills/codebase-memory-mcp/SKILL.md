@@ -1,6 +1,6 @@
 ---
 name: "codebase-memory-mcp"
-description: "Use for code structure, symbol/caller/dependency tracing, impact analysis, or Codebase Memory questions. Skip simple value lookups, exact literals, small supplied files and unrelated memory."
+description: "用于代码结构、符号/调用方/依赖项跟踪、影响分析或代码库内存相关问题。请勿用于简单的值查找、精确的字面量、提供的小文件以及不相关的内存问题。"
 version: "1.0.0"
 license: "MIT"
 ---

@@ -1,6 +1,6 @@
 ---
 name: "activity-log"
-description: "Append structured events to a local append-only JSONL activity log (~/.copilot/activity-log.jsonl). Use after creating a pull request, committing or pushing code, triggering CI workflows, or when the user asks to log meaningful work, decisions, or findings."
+description: "将结构化事件追加到本地的仅可追加的 JSONL 活动日志（~/.copilot/activity-log.jsonl）。在创建拉取请求、提交或推送代码、触发 CI 工作流程，或用户要求记录有意义的操作、决策或发现时，可使用此功能。"
 version: "1.0.0"
 license: "MIT"
 ---

@@ -1,6 +1,6 @@
 ---
 name: "webapp-testing"
-description: "Use this skill to verify a change in a local web app and to diagnose a broken or blank page. The skill opens the app in a real browser. It collects console errors, failed requests, and screenshots as evidence. Then it finds the cause in the code and confirms the fix. Use it when the user asks if a UI change works or reports a UI bug, a blank page, console errors, or failed requests. Do not use it to write a committed test suite, unit tests, API tests, or native mobile tests."
+description: "使用此技能可验证本地 Web 应用中的某项更改，并诊断页面损坏或空白的问题。该技能会在真实浏览器中打开应用，收集控制台错误、失败的请求和屏幕截图作为证据，然后在代码中找出原因并确认修复。当用户询问某项 UI 更改是否生效，或报告 UI 错误、页面空白、控制台错误、失败的请求时，请使用此技能。请勿使用此技能编写已提交的测试套件、单元测试、API 测试或原生移动测试。"
 version: "1.0.0"
 license: "MIT"
 compatibility: 'Requires Node.js 22 or later. Requires a shell or the Playwright MCP server. Needs a running local web app. Needs network access once to install @playwright/cli.'

@@ -1,6 +1,6 @@
 ---
 name: "web-performance-investigation"
-description: "Audit web performance experiments and choose a first optimization from traces. Use for matched control and treatment runs, startup and readiness critical paths, Web Vitals tradeoffs, or lazy-loading decisions. Distinguishes causal evidence from release or smoke comparisons. Not a tool-specific guide to capturing traces."
+description: "审计网络性能实验，并根据追踪数据选择首个优化项。本工具适用于匹配的对照组与实验组运行、启动和就绪关键路径、Web Vitals 权衡或延迟加载决策。它能区分因果证据与发布或冒烟测试的比较结果。本工具并非用于捕获追踪数据的具体工具指南。"
 version: "1.0.0"
 license: "MIT"
 ---
